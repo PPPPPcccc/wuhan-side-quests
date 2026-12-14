@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4eb">
+  <meta name="description" content="从街道口出发抽一张武汉支线。地铁外出、武大校园、影视和随手可做的小任务。">
+  <title>武汉支线任务池</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./card-data.js" defer></script>
+  <script src="./cards.js" defer></script>
+  <script src="./quests.js?v=2" defer></script>
+</head>
+<body>
+  <main id="wuhan-quest-pool" class="app" data-category="outings">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="hero-count"><span class="hero-dot" aria-hidden="true"></span><span data-total>375</span> 张支线卡</p>
+        <h1>武汉支线<span>任务池</span></h1>
+      </div>
+      <figure class="hero-image">
+        <img src="./assets/east-lake.webp" width="1140" height="641" alt="" decoding="async" fetchpriority="high">
+        <figcaption>武汉东湖</figcaption>
+      </figure>
+      <a class="hero-settings" href="./settings.html">卡片设置</a>
+    </header>
+
+    <section class="deck" aria-label="抽取支线任务">
+      <div class="category-grid" role="group" aria-label="任务类别">
+        <button class="category" type="button" data-kind="outings" aria-pressed="true"><span>外出</span><span data-count>195</span></button>
+        <button class="category" type="button" data-kind="campus" aria-pressed="false"><span>校园</span><span data-count>36</span></button>
+        <button class="category" type="button" data-kind="films" aria-pressed="false"><span>影视</span><span data-count>100</span></button>
+        <button class="category" type="button" data-kind="other" aria-pressed="false"><span>其他</span><span data-count>44</span></button>
+      </div>
+
+      <label class="transit-filter" data-distance>
+        <span>到站时间</span>
+        <select data-time>
+          <option value="all">不限</option>
+          <option value="near">约 30 分钟内</option>
+          <option value="medium">约 31–45 分钟</option>
+          <option value="far">约 46 分钟以上</option>
+        </select>
+      </label>
+
+      <article class="quest-card" aria-live="polite" aria-atomic="true">
+        <p class="quest-meta" data-meta>街道口站 · 本站步行</p>
+        <h2 data-title>在桂子山换个大学过下午</h2>
+        <p class="quest-place" data-place>华中师范大学桂子山校区北门</p>
+        <p class="quest-route" data-route hidden></p>
+        <p class="quest-note" data-note>从北门进去，沿桂中路慢慢走到第一处想坐下的树荫。想象如果在这里上学，哪段路会成你的日常。</p>
+        <p class="quest-visit" data-visit>桂子山校区可持本人身份证，从开放校门刷证步行入校。</p>
+      </article>
+
+      <div class="draw-controls" role="group" aria-label="抽签方式">
+        <button class="draw draw-primary" type="button" data-draw>抽一张<span aria-hidden="true">↗</span></button>
+        <button class="draw draw-secondary" type="button" data-draw-any>跨类随机</button>
+      </div>
+
+      <p class="transit-note" data-transit-note>从街道口进站算起，地铁时间含估算的候车与换乘。出站后的步行或公交另计。</p>
+    </section>
+
+    <details class="library" data-library>
+      <summary data-library-label>查看外出清单 · 195 项</summary>
+      <div class="quest-library" data-library-content></div>
+    </details>
+
+    <noscript><p>开启浏览器的 JavaScript 后即可抽取任务。</p></noscript>
+
+    <footer class="footer">
+      <a href="https://maps.gaode.com/ssr/subway/wuhan-4201" target="_blank" rel="noopener">武汉地铁线网</a>
+      <a href="https://m.thepaper.cn/newsDetail_forward_33178852" target="_blank" rel="noopener">高校入校信息</a>
+      <a href="https://commons.wikimedia.org/wiki/File:%E6%AD%A6%E6%B1%89%E4%B8%9C%E6%B9%96.jpg" target="_blank" rel="noopener">东湖照片 Nature42 · CC0</a>
+    </footer>
+  </main>
+</body>
+</html>

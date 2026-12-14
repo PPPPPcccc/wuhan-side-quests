@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f4eb">
+  <title>卡片设置 · 武汉支线任务池</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./card-data.js" defer></script>
+  <script src="./cards.js" defer></script>
+  <script src="./settings.js" defer></script>
+</head>
+<body>
+  <main class="app settings" id="quest-settings">
+    <header class="settings-heading">
+      <a class="back-link" href="./index.html">← 返回抽签</a>
+      <h1>卡片设置</h1>
+      <p>修改和移除记录保存在当前浏览器。</p>
+    </header>
+
+    <section class="settings-filters" aria-label="查找卡片">
+      <label class="settings-field">
+        搜索卡片
+        <input type="search" data-search placeholder="名称、地点或地铁站">
+      </label>
+      <label class="settings-field">
+        类别
+        <select data-category-filter>
+          <option value="all">全部类别</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="settings-toolbar">
+      <div class="settings-status" role="group" aria-label="卡片状态">
+        <button type="button" data-status="active" aria-pressed="true">抽签中</button>
+        <button type="button" data-status="removed" aria-pressed="false">已移除</button>
+      </div>
+      <p class="settings-count" data-results></p>
+    </div>
+    <p class="settings-feedback" data-feedback role="status" hidden></p>
+
+    <ul class="settings-list" data-cards aria-label="卡片清单"></ul>
+    <p class="settings-empty" data-empty hidden></p>
+    <button class="draw draw-secondary settings-more" type="button" data-more hidden>显示更多卡片</button>
+
+    <dialog class="card-editor" data-editor aria-labelledby="edit-heading">
+      <form data-editor-form>
+        <header class="editor-heading">
+          <div>
+            <p data-editor-category></p>
+            <h2 id="edit-heading">编辑卡片</h2>
+          </div>
+          <button class="editor-link" type="button" data-close autofocus>取消</button>
+        </header>
+
+        <label class="settings-field" data-edit-field="title">
+          <span data-title-label>卡片名称</span>
+          <input name="title" required>
+        </label>
+        <label class="settings-field" data-edit-field="station" hidden>
+          <span id="station-label">下车站</span>
+          <select name="station" aria-labelledby="station-label" aria-describedby="station-preview"></select>
+          <span id="station-preview" class="station-preview" data-station-preview></span>
+        </label>
+        <label class="settings-field" data-edit-field="place" hidden>
+          地点
+          <input name="place">
+        </label>
+        <label class="settings-field" data-edit-field="duration" hidden>
+          时长
+          <input name="duration">
+        </label>
+        <label class="settings-field" data-edit-field="note" hidden>
+          任务内容
+          <textarea name="note" rows="3"></textarea>
+        </label>
+        <label class="settings-field" data-edit-field="visit" hidden>
+          入场和接驳提示
+          <textarea name="visit" rows="2"></textarea>
+        </label>
+
+        <p class="editor-error" role="alert" data-error hidden></p>
+        <button class="draw draw-primary editor-save" type="submit">保存修改</button>
+        <div class="editor-actions">
+          <button class="editor-link" type="button" data-reset hidden>恢复原始内容</button>
+          <button class="editor-link" type="button" data-remove>从抽签池移除</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript><p>开启浏览器的 JavaScript 后即可管理卡片。</p></noscript>
+  </main>
+</body>
+</html>
